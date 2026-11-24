@@ -3,500 +3,401 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Família Kindness — Discord</title>
+<title>Comunidade Kindness — Discord</title>
+<meta name="description" content="Comunidade Kindness: eventos, salas de voz, apoio entre membros e um lugar pra chamar de casa no Discord.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#0b0705;
-    --panel:#170f0a;
-    --panel-2:#1f150e;
-    --line: rgba(212,170,104,0.16);
-    --gold-bright:#e8c07d;
-    --gold-deep:#b8853f;
-    --cream:#f3e6d0;
-    --cream-dim: rgba(243,230,208,0.62);
-    --ember:#8a4a2a;
-    --shadow: 0 20px 60px rgba(0,0,0,0.55);
+    --void:#0b0705; --panel:#170f0a; --panel-2:#1f150e;
+    --line:rgba(212,170,104,.16);
+    --gold:#e8c07d; --gold-deep:#b8853f;
+    --cream:#f3e6d0; --dim:rgba(243,230,208,.66);
   }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(184,133,63,0.10), transparent 60%),
-      var(--void);
-    color:var(--cream);
-    font-family:'Poppins', sans-serif;
-    overflow-x:hidden;
+    background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(184,133,63,.10),transparent 60%),var(--void);
+    color:var(--cream);font-family:'Poppins',sans-serif;overflow-x:hidden;
   }
-
-  ::selection{ background:var(--gold-deep); color:var(--void); }
-
-  a{ color:inherit; text-decoration:none; }
-
-  /* ---------- utility ---------- */
-  .eyebrow{
-    font-size:0.72rem;
-    letter-spacing:0.32em;
-    text-transform:uppercase;
-    color:var(--gold-bright);
-    font-weight:600;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    justify-content:center;
+  ::selection{background:var(--gold-deep);color:var(--void)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  section{padding:104px 24px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .head{max-width:640px;margin:0 auto 52px;text-align:center}
+  h2{
+    font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;
+    font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;
   }
-  .eyebrow::before, .eyebrow::after{
-    content:"";
-    width:28px; height:1px;
-    background:linear-gradient(90deg, transparent, var(--gold-deep));
-  }
-  .eyebrow::after{ background:linear-gradient(90deg, var(--gold-deep), transparent); }
+  .head p{margin-top:16px;color:var(--dim);font-weight:300;line-height:1.8}
 
-  section{ position:relative; padding:110px 24px; }
-  .wrap{ max-width:1120px; margin:0 auto; }
-
-  h2.title{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    text-transform:uppercase;
-    letter-spacing:0.02em;
-    font-size:clamp(2.2rem, 5vw, 3.6rem);
-    text-align:center;
-    color:var(--cream);
-    text-shadow: 0 0 40px rgba(232,192,125,0.15);
-    margin: 18px 0 0;
-  }
-  h2.title span{ color:var(--gold-bright); }
-
-  /* ---------- nav ---------- */
+  /* nav */
   nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px 32px;
-    background:linear-gradient(180deg, rgba(11,7,5,0.92), rgba(11,7,5,0));
-    backdrop-filter:blur(2px);
-    transition: background 0.3s ease, padding 0.3s ease;
+    position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;background:linear-gradient(180deg,rgba(11,7,5,.92),rgba(11,7,5,0));
+    transition:background .3s,padding .3s;
   }
-  nav.scrolled{
-    background:rgba(11,7,5,0.86);
-    padding:12px 32px;
-    border-bottom:1px solid var(--line);
-  }
-  .brand{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Anton', sans-serif;
-    letter-spacing:0.04em;
-    font-size:1.05rem;
-    text-transform:uppercase;
-  }
-  .brand svg{ width:22px; height:22px; }
-  .brand small{
-    display:block; font-family:'Poppins',sans-serif; font-weight:400;
-    font-size:0.55rem; letter-spacing:0.28em; color:var(--gold-bright);
-    text-transform:uppercase; margin-top:2px;
-  }
-  .nav-links{ display:flex; gap:32px; font-size:0.82rem; letter-spacing:0.04em; }
-  .nav-links a{ color:var(--cream-dim); transition:color .25s ease; position:relative; }
-  .nav-links a:hover{ color:var(--gold-bright); }
-  .nav-cta{
-    padding:9px 20px;
-    border:1px solid var(--gold-deep);
-    border-radius:2px;
-    font-size:0.78rem;
-    letter-spacing:0.06em;
-    font-weight:600;
-    text-transform:uppercase;
-    transition: all .25s ease;
-  }
-  .nav-cta:hover{ background:var(--gold-bright); color:var(--void); border-color:var(--gold-bright); }
-  .burger{ display:none; }
+  nav.scrolled{background:rgba(11,7,5,.88);padding:12px 32px;border-bottom:1px solid var(--line)}
+  .brand{font-family:'Anton',sans-serif;letter-spacing:.04em;font-size:1.05rem;text-transform:uppercase}
+  .brand small{display:block;font-family:'Poppins',sans-serif;font-size:.58rem;letter-spacing:.22em;color:var(--gold);margin-top:2px}
+  .nav-links{display:flex;gap:28px;font-size:.82rem}
+  .nav-links a{color:var(--dim);transition:color .25s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{padding:9px 20px;border:1px solid var(--gold-deep);border-radius:3px;font-size:.78rem;font-weight:600;transition:all .25s}
+  .nav-cta:hover{background:var(--gold);color:var(--void);border-color:var(--gold)}
 
-  /* ---------- hero ---------- */
-  .hero{ position:relative; padding:0; height:100vh; min-height:640px; overflow:hidden; }
-  .hero img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    filter:saturate(1.05);
-  }
-  .hero::after{
-    content:"";
-    position:absolute; inset:0;
-    background:
-      linear-gradient(180deg, rgba(6,4,3,0.15) 0%, rgba(6,4,3,0.35) 60%, rgba(6,4,3,0.96) 100%);
-  }
+  /* hero */
+  .hero{position:relative;padding:0;height:100vh;min-height:640px;overflow:hidden;background:var(--panel)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,4,3,.15),rgba(6,4,3,.4) 55%,rgba(6,4,3,.97))}
   .hero-content{
-    position:relative; z-index:2;
-    height:100%;
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    text-align:center;
-    padding-bottom:64px;
+    position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-end;text-align:center;padding:0 24px 72px;
   }
-  .hero-content .tag{
-    font-size:0.82rem; letter-spacing:0.35em; text-transform:uppercase;
-    color:var(--gold-bright); font-weight:600; margin-bottom:16px;
-    animation: fadeUp 1s ease 0.2s both;
+  .hero-content h1{
+    font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;
+    font-size:clamp(2.4rem,7vw,5rem);text-shadow:0 4px 40px rgba(0,0,0,.6);
+    animation:rise 1s ease .1s both;
   }
-  .hero-content .cta-row{ display:flex; gap:16px; animation: fadeUp 1s ease 0.5s both; }
-
-  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
-
+  .hero-content p{max-width:520px;margin:16px 0 28px;color:var(--cream);font-weight:300;line-height:1.7;animation:rise 1s ease .3s both}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:rise 1s ease .5s both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .btn{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:15px 30px;
-    font-weight:700; font-size:0.86rem; letter-spacing:0.05em;
-    text-transform:uppercase;
-    border-radius:3px;
-    cursor:pointer;
-    border:none;
-    transition: transform .25s ease, box-shadow .25s ease;
+    display:inline-flex;align-items:center;gap:10px;padding:15px 30px;font:700 .86rem 'Poppins',sans-serif;
+    letter-spacing:.05em;text-transform:uppercase;border-radius:3px;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s;
   }
-  .btn-primary{
-    background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    color:#1a1006;
-    box-shadow: 0 10px 30px rgba(184,133,63,0.28);
-  }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow: 0 16px 36px rgba(184,133,63,0.42); }
-  .btn-ghost{
-    background:transparent; color:var(--cream);
-    border:1px solid rgba(243,230,208,0.28);
-  }
-  .btn-ghost:hover{ border-color:var(--gold-bright); color:var(--gold-bright); }
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1006;box-shadow:0 10px 30px rgba(184,133,63,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(184,133,63,.42)}
+  .btn-ghost{background:rgba(11,7,5,.4);color:var(--cream);border:1px solid rgba(243,230,208,.3)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn svg{width:20px;height:20px}
 
-  .scroll-cue{
-    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
-    z-index:2; width:22px; height:36px; border:1px solid rgba(243,230,208,0.35);
-    border-radius:20px; display:flex; justify-content:center; padding-top:7px;
+  /* quiz */
+  .quiz{padding:96px 24px;background:var(--panel);border-block:1px solid var(--line)}
+  .quiz-box{max-width:720px;margin:0 auto;border:1px solid var(--gold-deep);background:var(--panel-2);padding:40px 36px}
+  .bar{height:3px;background:var(--line);margin-bottom:26px}
+  .bar i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+  .qn{font-size:.8rem;color:var(--gold);font-weight:600;margin-bottom:10px}
+  .quiz-box h3{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.2;margin-bottom:24px;outline:0}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    text-align:left;padding:18px 20px;background:transparent;color:var(--cream);border:1px solid var(--line);
+    border-radius:3px;font:400 .92rem/1.5 'Poppins',sans-serif;cursor:pointer;transition:border-color .2s,background .2s;
   }
-  .scroll-cue span{
-    width:3px; height:7px; border-radius:2px; background:var(--gold-bright);
-    animation: scrollDown 1.6s ease infinite;
-  }
-  @keyframes scrollDown{
-    0%{ opacity:1; transform:translateY(0); }
-    70%{ opacity:0; transform:translateY(10px); }
-    100%{ opacity:0; }
-  }
+  .opt:hover,.opt:focus-visible{border-color:var(--gold);background:rgba(232,192,125,.07);outline:0}
+  .rd{color:var(--dim);font-weight:300;line-height:1.8;margin-bottom:12px}
+  .tips{list-style:none;margin:0 0 28px}
+  .tips li{padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--cream)}
+  .quiz-box .cta-row{justify-content:flex-start;animation:none}
+  
+  /* manifesto */
+  .manifesto .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+  .manifesto h2{text-align:left;margin-bottom:22px}
+  .manifesto p{color:var(--dim);font-weight:300;line-height:1.85;margin-bottom:16px;max-width:60ch}
+  .manifesto strong{color:var(--gold);font-weight:500}
+  .crest{width:min(340px,70vw);margin-inline:auto}
+  .crest svg{width:100%;height:auto;display:block}
+  .ring{transform-origin:180px 200px;animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ---------- manifesto ---------- */
-  .manifesto{ text-align:center; }
-  .manifesto p.lead{
-    max-width:680px; margin:26px auto 0;
-    font-size:1.05rem; line-height:1.85; color:var(--cream-dim); font-weight:300;
-  }
-  .manifesto p.lead em{ color:var(--gold-bright); font-style:normal; font-weight:500; }
+  /* activities */
+  .acts{background:var(--panel);border-block:1px solid var(--line)}
+  .act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .act{background:var(--panel);padding:38px 30px}
+  .act svg{width:30px;height:30px;color:var(--gold);margin-bottom:20px}
+  .act h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:1.2rem;margin-bottom:10px}
+  .act p{font-size:.9rem;line-height:1.7;color:var(--dim);font-weight:300}
+  .act .when{display:block;margin-top:16px;font-size:.78rem;color:var(--gold);font-weight:500}
 
-  /* ---------- crest (signature element) ---------- */
-  .crest-wrap{
-    display:flex; justify-content:center; margin:64px 0 8px;
-  }
-  .crest{ width:min(360px, 70vw); position:relative; }
-  .crest svg{ width:100%; height:auto; display:block; }
-  .crest .ring{ transform-origin:180px 200px; animation: spin 40s linear infinite; }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-  .crest .pulse{ animation: crestGlow 3.2s ease-in-out infinite; }
-  @keyframes crestGlow{
-    0%,100%{ opacity:0.55; }
-    50%{ opacity:1; }
-  }
+  /* values */
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+  .value{border-top:2px solid var(--gold-deep);padding-top:20px}
+  .value h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.15rem;margin-bottom:8px}
+  .value p{font-size:.88rem;line-height:1.65;color:var(--dim);font-weight:300}
 
-  /* ---------- pillars ---------- */
-  .pillars{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .pillar-grid{
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
-    margin-top:56px;
-    background:var(--line);
-    border:1px solid var(--line);
-  }
-  .pillar{
-    background:var(--panel);
-    padding:40px 26px;
-    text-align:center;
-    transition: background .3s ease, transform .3s ease;
-  }
-  .pillar:hover{ background:var(--panel-2); transform:translateY(-4px); }
-  .pillar .icon{
-    width:52px; height:52px; margin:0 auto 22px;
-    display:flex; align-items:center; justify-content:center;
-    border:1px solid var(--gold-deep); border-radius:50%;
-    color:var(--gold-bright);
-  }
-  .pillar .icon svg{ width:24px; height:24px; }
-  .pillar h3{
-    font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
-    letter-spacing:0.04em; font-size:1.15rem; margin-bottom:12px;
-  }
-  .pillar p{ font-size:0.88rem; line-height:1.6; color:var(--cream-dim); font-weight:300; }
+  /* rules */
+  .rules{background:var(--panel);border-block:1px solid var(--line)}
+  .rule-list{max-width:760px;margin:0 auto}
+  .rule{padding:24px 0;border-bottom:1px solid var(--line)}
+  .rule:last-child{border-bottom:0}
+  .rule h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+  .rule p{font-size:.9rem;line-height:1.7;color:var(--dim);font-weight:300}
 
-  /* ---------- laws ---------- */
-  .laws{ }
-  .laws-list{ margin-top:56px; max-width:760px; margin-inline:auto; }
-  .law{
-    display:flex; gap:26px; align-items:flex-start;
-    padding:26px 0;
-    border-bottom:1px solid var(--line);
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+  .step{position:relative;padding:34px 28px;border:1px solid var(--line);background:var(--panel)}
+  .step::before{
+    counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:36px;height:36px;
+    display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#1a1006;font:700 .95rem 'Poppins',sans-serif;
   }
-  .law:last-child{ border-bottom:none; }
-  .law .num{
-    font-family:'Anton', sans-serif; font-size:1.6rem; color:var(--gold-deep);
-    min-width:52px; opacity:0.8;
-  }
-  .law h4{
-    font-size:1rem; letter-spacing:0.02em; margin-bottom:6px; color:var(--cream);
-    text-transform:uppercase; font-weight:600;
-  }
-  .law p{ font-size:0.9rem; color:var(--cream-dim); font-weight:300; line-height:1.7; }
+  .step h3{font-size:1.02rem;font-weight:600;margin-bottom:8px}
+  .step p{font-size:.88rem;line-height:1.7;color:var(--dim);font-weight:300}
 
-  /* ---------- join CTA ---------- */
-  .join{
-    text-align:center;
-    background:
-      radial-gradient(ellipse 60% 100% at 50% 100%, rgba(184,133,63,0.16), transparent 70%),
-      var(--void);
-  }
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 22px;color:var(--dim);font-weight:300;line-height:1.75;font-size:.92rem}
+
+  /* join */
+  .join{text-align:center;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(184,133,63,.16),transparent 70%),var(--void)}
   .join-panel{
-    max-width:640px; margin:48px auto 0;
-    border:1px solid var(--gold-deep);
-    background:linear-gradient(180deg, rgba(184,133,63,0.06), transparent);
-    padding:48px 40px;
-    position:relative;
-    clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+    max-width:640px;margin:0 auto;border:1px solid var(--gold-deep);padding:52px 40px;
+    background:linear-gradient(180deg,rgba(184,133,63,.07),transparent);
   }
-  .join-panel .paw{ position:absolute; width:16px; opacity:0.5; }
-  .join-panel .paw.tl{ top:14px; left:14px; }
-  .join-panel .paw.br{ bottom:14px; right:14px; transform:rotate(180deg); }
-  .join-panel h3{
-    font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
-    font-size:1.7rem; margin-bottom:14px; letter-spacing:0.02em;
-  }
-  .join-panel p{ color:var(--cream-dim); font-weight:300; font-size:0.95rem; margin-bottom:30px; }
+  .join-panel h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:14px}
+  .join-panel p{color:var(--dim);font-weight:300;line-height:1.75;margin-bottom:30px}
 
-  .discord-btn{
-    display:inline-flex; align-items:center; gap:12px;
-    padding:16px 36px;
-    background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    color:#1a1006; font-weight:700; letter-spacing:0.04em; font-size:0.92rem;
-    text-transform:uppercase; border-radius:3px; cursor:pointer; border:none;
-    position:relative;
-  }
-  .discord-btn::before{
-    content:""; position:absolute; inset:-4px; border-radius:5px;
-    border:1px solid var(--gold-bright); opacity:0;
-    animation: ripple 2.2s ease-out infinite;
-  }
-  @keyframes ripple{
-    0%{ opacity:0.5; transform:scale(1); }
-    100%{ opacity:0; transform:scale(1.12); }
-  }
-  .discord-btn:hover{ filter:brightness(1.08); }
-  .discord-btn svg{ width:20px; height:20px; }
+  footer{padding:40px 24px 50px;text-align:center;border-top:1px solid var(--line)}
+  .foot-line{font-family:'Anton',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  footer .fine{font-size:.74rem;color:var(--dim)}
 
-  .member-count{
-    margin-top:22px; font-size:0.78rem; letter-spacing:0.1em; color:var(--cream-dim);
-    text-transform:uppercase;
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .manifesto .grid,.act-grid,.steps{grid-template-columns:1fr}
+    .opts{grid-template-columns:1fr}
+    .manifesto .grid{gap:44px}
+    .values{grid-template-columns:repeat(2,1fr)}
+    .steps{gap:40px}
   }
-  .member-count strong{ color:var(--gold-bright); }
-
-  /* ---------- footer ---------- */
-  footer{
-    padding:40px 24px 50px;
-    text-align:center;
-    border-top:1px solid var(--line);
+  @media(max-width:520px){
+    section{padding:76px 18px}
+    nav{padding:14px 18px}
+    .brand small{display:none}
+    .values{grid-template-columns:1fr}
+    .join-panel{padding:38px 22px}
+    .quiz-box{padding:30px 20px}
   }
-  .footer-line{
-    font-family:'Anton', sans-serif; letter-spacing:0.03em;
-    font-size:1rem; text-transform:uppercase; color:var(--gold-bright);
-    margin-bottom:14px;
-  }
-  footer .fine{ font-size:0.72rem; color:var(--cream-dim); letter-spacing:0.05em; }
-
-  /* ---------- reveal on scroll ---------- */
-  .reveal{ opacity:0; transform:translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-
-  @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{ animation:none !important; transition:none !important; }
-  }
-
-  @media (max-width: 880px){
-    .pillar-grid{ grid-template-columns:repeat(2, 1fr); }
-    .nav-links{ display:none; }
-  }
-  @media (max-width: 520px){
-    section{ padding:80px 18px; }
-    .pillar-grid{ grid-template-columns:1fr; }
-    .join-panel{ padding:36px 24px; }
-  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
-  <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.2 4.8L19 8l-3.6 3.3L16.4 16 12 13.6 7.6 16l1-4.7L5 8l4.8-1.2L12 2z" stroke="#e8c07d"/></svg>
-    <div>FAMÍLIA KINDNESS<small>Mais que família, propósito</small></div>
-  </div>
+  <div class="brand">Comunidade Kindness<small>Mais que servidor, propósito</small></div>
   <div class="nav-links">
-    <a href="#manifesto">Manifesto</a>
-    <a href="#pilares">Pilares</a>
-    <a href="#leis">Leis</a>
-    <a href="#entrar">Entrar</a>
+    <a href="#perfil">Seu perfil</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#atividades">Atividades</a>
+    <a href="#regras">Regras</a>
+    <a href="#como-entrar">Como entrar</a>
+    <a href="#duvidas">Dúvidas</a>
   </div>
   <a href="#entrar" class="nav-cta">Entrar no Discord</a>
 </nav>
 
 <section class="hero">
-  <img src="banner.png" alt="Família Kindness — banner do servidor">
+  <img src="banner.png" alt="Banner da Comunidade Kindness">
   <div class="hero-content">
-    <div class="tag">Kindness é escolha. É legado. É laço eterno.</div>
+    <h1>Uma comunidade<br>feita de gente</h1>
+    <p>Conversa, jogo, apoio e eventos num só lugar. Kindness é escolha, é legado, é laço.</p>
     <div class="cta-row">
       <a href="#entrar" class="btn btn-primary">Entrar no servidor</a>
-      <a href="#manifesto" class="btn btn-ghost">Conhecer a família</a>
-    </div>
-  </div>
-  <div class="scroll-cue"><span></span></div>
-</section>
-
-<section class="manifesto" id="manifesto">
-  <div class="wrap">
-    <div class="eyebrow reveal">O manifesto</div>
-    <h2 class="title reveal">Aqui, ninguém <span>sobe sozinho</span></h2>
-    <p class="lead reveal">
-      Família Kindness nasceu como um servidor comum e virou <em>propósito</em>.
-      Não somos só um lugar pra jogar ou conversar — somos uma rede de gente que se cobre
-      as costas. Quem entra, entra pra ficar. Quem fica, aprende que respeito não se pede,
-      se constrói todo dia.
-    </p>
-    <div class="crest-wrap reveal">
-      <div class="crest">
-        <svg viewBox="0 0 360 400">
-          <g class="ring pulse">
-            <circle cx="180" cy="200" r="150" fill="none" stroke="#b8853f" stroke-width="1" stroke-dasharray="2 8"/>
-          </g>
-          <circle cx="180" cy="200" r="118" fill="none" stroke="#e8c07d" stroke-width="1.4" opacity="0.5"/>
-          <!-- crown -->
-          <path d="M150 92 L165 118 L180 88 L195 118 L210 92 L204 132 L156 132 Z" fill="none" stroke="#e8c07d" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- shield -->
-          <path d="M180 148 L232 166 V228 C232 268 208 296 180 308 C152 296 128 268 128 228 V166 Z" fill="rgba(232,192,125,0.03)" stroke="#e8c07d" stroke-width="2"/>
-          <line x1="180" y1="148" x2="180" y2="308" stroke="#b8853f" stroke-width="1"/>
-          <line x1="129" y1="222" x2="231" y2="222" stroke="#b8853f" stroke-width="1"/>
-          <!-- heart handshake, top-left -->
-          <path d="M150 178 c-4 -6 -14 -4 -14 4 c0 7 8 12 14 16 c6 -4 14 -9 14 -16 c0 -8 -10 -10 -14 -4z" fill="#e8c07d" opacity="0.85"/>
-          <!-- shield/heart, top-right -->
-          <path d="M210 176 l0 20 l-10 6 l-10 -6 l0 -20 z" fill="none" stroke="#e8c07d" stroke-width="1.6"/>
-          <path d="M200 186 c-1.5 -2 -5 -1.4 -5 1.3 c0 2.6 3 4 5 5.3 c2 -1.3 5 -2.7 5 -5.3 c0 -2.7 -3.5 -3.3 -5 -1.3z" fill="#e8c07d"/>
-          <!-- people, bottom-left -->
-          <circle cx="150" cy="248" r="4.5" fill="none" stroke="#e8c07d" stroke-width="1.4"/>
-          <path d="M141 262 c0 -6 5 -10 9 -10 c4 0 9 4 9 10" fill="none" stroke="#e8c07d" stroke-width="1.4"/>
-          <!-- star, bottom-right -->
-          <path d="M210 244 l3.4 7 l7.6 1 l-5.5 5.4 l1.3 7.6 L210 261 l-6.8 3.6 l1.3 -7.6 l-5.5 -5.4 l7.6 -1z" fill="none" stroke="#e8c07d" stroke-width="1.4" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <a href="#sobre" class="btn btn-ghost">Conhecer a comunidade</a>
     </div>
   </div>
 </section>
 
-<section class="pillars" id="pilares">
+<section class="quiz" id="perfil">
   <div class="wrap">
-    <div class="eyebrow reveal">Os quatro pilares</div>
-    <h2 class="title reveal">Onde tudo <span>se sustenta</span></h2>
-    <div class="pillar-grid">
-      <div class="pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
-        <h3>União</h3>
-        <p>Nada nos separa quando há respeito.</p>
-      </div>
-      <div class="pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 5-3.4 8.4-7 9-3.6-.6-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Lealdade</h3>
-        <p>Aqui, lealdade não é promessa, é honra.</p>
-      </div>
-      <div class="pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="2.6"/><circle cx="17" cy="9" r="2.2"/><path d="M4 20c0-3.3 2.2-5.5 5-5.5s5 2.2 5 5.5"/><path d="M14.5 15.2c2.3.3 3.5 2.2 3.5 4.8"/></svg></div>
-        <h3>Família</h3>
-        <p>Onde um cai, todos levantam.</p>
-      </div>
-      <div class="pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.2 6-5.2-3-5.2 3 1.2-6L3.5 9.3l6-.7z"/></svg></div>
-        <h3>Respeito</h3>
-        <p>Respeito se conquista, confiança se mantém.</p>
-      </div>
+    <div class="head">
+      <h2>Descubra seu lugar aqui</h2>
+      <p>Três perguntas rápidas e mostramos por onde começar na comunidade.</p>
+    </div>
+    <div class="quiz-box" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="manifesto" id="sobre">
+  <div class="wrap grid">
+    <div>
+      <h2>Aqui, ninguém sobe sozinho</h2>
+      <p>A Comunidade Kindness nasceu como um servidor comum e virou <strong>propósito</strong>. Não é só um lugar pra jogar ou bater papo: é uma rede de pessoas que se cobrem nas costas.</p>
+      <p>Aqui tem espaço pra quem chegou agora e pra quem está desde o começo. Todo mundo pode propor eventos, ajudar quem está chegando e ajudar a decidir o rumo da casa.</p>
+      <p>Respeito não se pede, <strong>se constrói todo dia</strong>.</p>
+    </div>
+    <div class="crest" aria-hidden="true">
+      <svg viewBox="0 0 360 400">
+        <g class="ring"><circle cx="180" cy="200" r="150" fill="none" stroke="#b8853f" stroke-width="1" stroke-dasharray="2 8"/></g>
+        <circle cx="180" cy="200" r="118" fill="none" stroke="#e8c07d" stroke-width="1.4" opacity=".5"/>
+        <path d="M150 92 L165 118 L180 88 L195 118 L210 92 L204 132 L156 132 Z" fill="none" stroke="#e8c07d" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M180 148 L232 166 V228 C232 268 208 296 180 308 C152 296 128 268 128 228 V166 Z" fill="rgba(232,192,125,.03)" stroke="#e8c07d" stroke-width="2"/>
+        <line x1="180" y1="148" x2="180" y2="308" stroke="#b8853f"/>
+        <line x1="129" y1="222" x2="231" y2="222" stroke="#b8853f"/>
+        <path d="M150 178 c-4 -6 -14 -4 -14 4 c0 7 8 12 14 16 c6 -4 14 -9 14 -16 c0 -8 -10 -10 -14 -4z" fill="#e8c07d" opacity=".85"/>
+        <path d="M210 176 l0 20 l-10 6 l-10 -6 l0 -20 z" fill="none" stroke="#e8c07d" stroke-width="1.6"/>
+        <circle cx="150" cy="248" r="4.5" fill="none" stroke="#e8c07d" stroke-width="1.4"/>
+        <path d="M141 262 c0 -6 5 -10 9 -10 c4 0 9 4 9 10" fill="none" stroke="#e8c07d" stroke-width="1.4"/>
+        <path d="M210 244 l3.4 7 l7.6 1 l-5.5 5.4 l1.3 7.6 L210 261 l-6.8 3.6 l1.3 -7.6 l-5.5 -5.4 l7.6 -1z" fill="none" stroke="#e8c07d" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
     </div>
   </div>
 </section>
 
-<section class="laws" id="leis">
+<section class="acts" id="atividades">
   <div class="wrap">
-    <div class="eyebrow reveal">O código da casa</div>
-    <h2 class="title reveal">As leis da <span>família</span></h2>
-    <div class="laws-list">
-      <div class="law reveal">
-        <div class="num">01</div>
-        <div><h4>Respeite antes de discordar</h4><p>Ideias podem colidir, gente não. Debata o assunto, nunca a pessoa.</p></div>
-      </div>
-      <div class="law reveal">
-        <div class="num">02</div>
-        <div><h4>Ninguém fica pra trás</h4><p>Se um membro tropeça, a família estende a mão — sem julgamento, sem fila.</p></div>
-      </div>
-      <div class="law reveal">
-        <div class="num">03</div>
-        <div><h4>O que é dito na família, fica na família</h4><p>Confiança se constrói em silêncio sobre o que não é seu de contar.</p></div>
-      </div>
-      <div class="law reveal">
-        <div class="num">04</div>
-        <div><h4>Presença vale mais que título</h4><p>Cargo não define quem importa aqui. Quem aparece, quem ajuda, esse é o que conta.</p></div>
-      </div>
+    <div class="head">
+      <h2>O que rola por aqui</h2>
+      <p>Uma comunidade se prova no dia a dia. Estas são as atividades que mantêm o servidor vivo.</p>
+    </div>
+    <div class="act-grid">
+      <!-- Ajuste títulos e horários conforme a rotina real do servidor -->
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <h3>Salas de voz</h3>
+        <p>Salas abertas pra conversar, jogar junto ou só fazer companhia enquanto cada um faz suas coisas.</p>
+        <span class="when">Abertas todos os dias</span>
+      </article>
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <h3>Eventos da comunidade</h3>
+        <p>Noites de jogos, campeonatos, noites de filmes, sorteios e encontros temáticos organizados pela staff e pelos membros.</p>
+        <span class="when">Agenda semanal no servidor</span>
+      </article>
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <h3>Apoio entre membros</h3>
+        <p>Um canal pra desabafar, pedir conselho ou comemorar conquistas, sempre com acolhimento e sem julgamento.</p>
+        <span class="when">Staff atenta, sempre</span>
+      </article>
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 14h.01"/></svg>
+        <h3>Jogos e squads</h3>
+        <p>Procure parceiros pro seu jogo favorito e monte times fixos ou partidas rápidas com gente da casa.</p>
+        <span class="when">Canais por jogo</span>
+      </article>
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        <h3>Bate-papo e memes</h3>
+        <p>Assuntos do dia, mídia, música e aquele humor que só a comunidade entende.</p>
+        <span class="when">24 horas por dia</span>
+      </article>
+      <article class="act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.2 6-5.2-3-5.2 3 1.2-6L3.5 9.3l6-.7z"/></svg>
+        <h3>Cargos e reconhecimento</h3>
+        <p>Quem participa, ajuda e aparece ganha destaque. Presença pesa mais que tempo de servidor.</p>
+        <span class="when">Aberto a todos</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <div class="wrap">
+    <div class="head"><h2>Os valores que nos sustentam</h2></div>
+    <div class="values">
+      <div class="value"><h3>União</h3><p>Nada nos separa quando há respeito.</p></div>
+      <div class="value"><h3>Lealdade</h3><p>Aqui, lealdade não é promessa, é honra.</p></div>
+      <div class="value"><h3>Acolhimento</h3><p>Onde um cai, todos levantam.</p></div>
+      <div class="value"><h3>Respeito</h3><p>Respeito se conquista, confiança se mantém.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="regras">
+  <div class="wrap">
+    <div class="head">
+      <h2>As regras da casa</h2>
+      <p>Poucas, claras e valem pra todo mundo, inclusive pra staff. A lista completa fica no canal de avisos do servidor.</p>
+    </div>
+    <div class="rule-list">
+      <div class="rule"><h3>Respeite antes de discordar</h3><p>Ideias podem colidir, gente não. Debata o assunto, nunca a pessoa (PRINCIPALMENTE TENHA RESPEITO PELAS MULHERES).</p></div>
+      <div class="rule"><h3>Ninguém fica pra trás</h3><p>Se um membro tropeça, a comunidade estende a mão, sem julgamento e sem fila.</p></div>
+      <div class="rule"><h3>O que é dito aqui, fica aqui</h3><p>Não exponha conversas, prints ou dados pessoais de ninguém.</p></div>
+      <div class="rule"><h3>Presença vale mais que título</h3><p>Cargo não define quem importa. Quem aparece e ajuda é quem conta.</p></div>
+      <div class="rule"><h3>Zero tolerância com ódio entre outras coisa</h3><p>Ameaça e perseguição levam a banimento. Se viu algo, avise ao Bagatim</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-entrar">
+  <div class="wrap">
+    <div class="head"><h2>Como entrar em 3 passos</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Abra o convite</h3><p>Clique em “Entrar no Discord” e aceite o convite. Se não tiver conta, a criação leva menos de um minuto.</p></div>
+      <div class="step"><h3>Leia as regras e se apresente</h3><p>Confirme que leu as regras e conte um pouco sobre você no canal de recepção.</p></div>
+      <div class="step"><h3>Escolha seus canais</h3><p>Selecione seus interesses, entre numa sala de voz e comece a conversar com a galera.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="acts" id="duvidas">
+  <div class="wrap">
+    <div class="head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Preciso pagar alguma coisa?</summary><p>Não. Entrar e participar da comunidade é gratuito.</p></details>
+      <details><summary>Tem idade mínima?</summary><p>Seguimos as regras do próprio Discord, que exigem idade mínima para ter conta. Dentro do servidor, mantemos um ambiente respeitoso para todos.</p></details>
+      <details><summary>Preciso ficar online o tempo todo?</summary><p>De jeito nenhum. Participe no seu ritmo. O que importa é estar presente quando puder.</p></details>
+      <details><summary>Como posso ajudar a comunidade?</summary><p>Receba novos membros, sugira eventos, ajude quem tem dúvida e fale com a staff se quiser contribuir de outras formas.</p></details>
+      <details><summary>Vi algo errado no servidor. O que faço?</summary><p>Chame um membro da staff ou use o canal de denúncias. Todo relato é analisado com cuidado e discrição.</p></details>
     </div>
   </div>
 </section>
 
 <section class="join" id="entrar">
   <div class="wrap">
-    <div class="eyebrow reveal">Última etapa</div>
-    <h2 class="title reveal">Seu lugar já está <span>reservado</span></h2>
-    <div class="join-panel reveal">
-      <svg class="paw tl" viewBox="0 0 24 24" fill="#e8c07d"><ellipse cx="12" cy="16" rx="5" ry="4"/><ellipse cx="6" cy="9" rx="2" ry="2.6"/><ellipse cx="11" cy="6" rx="2" ry="2.6"/><ellipse cx="16" cy="6" rx="2" ry="2.6"/><ellipse cx="20" cy="10" rx="2" ry="2.6"/></svg>
-      <svg class="paw br" viewBox="0 0 24 24" fill="#e8c07d"><ellipse cx="12" cy="16" rx="5" ry="4"/><ellipse cx="6" cy="9" rx="2" ry="2.6"/><ellipse cx="11" cy="6" rx="2" ry="2.6"/><ellipse cx="16" cy="6" rx="2" ry="2.6"/><ellipse cx="20" cy="10" rx="2" ry="2.6"/></svg>
-      <h3>Toque a porta, ela já está aberta</h3>
+    <div class="join-panel">
+      <h2>Seu lugar já está reservado</h2>
       <p>Entre pro Discord, se apresente na recepção e conheça quem já chama esse lugar de casa.</p>
-      <a href="https://discord.gg/8BUrEp5MyM" target="_blank" rel="noopener" class="discord-btn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A18 18 0 0 0 15.9 3c-.2.4-.5.9-.6 1.3a16.6 16.6 0 0 0-6.6 0c-.2-.4-.4-.9-.6-1.3-1.5.3-3 .8-4.4 1.4C1.2 8.7.5 12.9.8 17.1a18 18 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.7-.9l.4-.3c3.4 1.6 7.1 1.6 10.5 0l.4.3c-.5.4-1.1.7-1.7.9.3.7.7 1.3 1.1 1.9a18 18 0 0 0 5.4-2.7c.4-4.8-.8-9-3.4-12.7ZM8.7 14.6c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.9.9 1.8 2.1c0 1.2-.8 2.1-1.8 2.1Zm6.6 0c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.9.9 1.8 2.1c0 1.2-.8 2.1-1.8 2.1Z"/></svg>
+      <a href="https://discord.gg/88ZKVnTt6s" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A18 18 0 0 0 15.9 3c-.2.4-.5.9-.6 1.3a16.6 16.6 0 0 0-6.6 0c-.2-.4-.4-.9-.6-1.3-1.5.3-3 .8-4.4 1.4C1.2 8.7.5 12.9.8 17.1a18 18 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.7-.9l.4-.3c3.4 1.6 7.1 1.6 10.5 0l.4.3c-.5.4-1.1.7-1.7.9.3.7.7 1.3 1.1 1.9a18 18 0 0 0 5.4-2.7c.4-4.8-.8-9-3.4-12.7ZM8.7 14.6c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.9.9 1.8 2.1c0 1.2-.8 2.1-1.8 2.1Zm6.6 0c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.9.9 1.8 2.1c0 1.2-.8 2.1-1.8 2.1Z"/></svg>
         Entrar no Discord
       </a>
-      <div class="member-count"><strong>—</strong> membros já fazem parte da família</div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-line">Kindness é escolha. É legado. É laço eterno.</div>
-  <div class="fine">© <span id="year"></span> Família Kindness — servidor não afiliado ao Discord Inc.</div>
+  <div class="foot-line">Kindness é escolha. É legado. É laço eterno.</div>
+  <div class="fine">© <span id="year"></span> Comunidade Kindness — Servidor não afiliado ao Discord - Site desenvolvido pelo Bagatim (Por fins amorosos).</div>
 </footer>
 
 <script>
-  // navbar background on scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  document.getElementById('year').textContent=new Date().getFullYear();
 
-  // reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting){
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  // footer year
-  document.getElementById('year').textContent = new Date().getFullYear();
+  // quiz de perfil
+  const LINK='https://discord.gg/88ZKVnTt6s';
+  const QUIZ=[
+    {q:'Numa noite livre, o que você mais quer fazer?',o:[['Jogar em time e buscar a vitória','jogo'],['Ficar numa call batendo papo','voz'],['Participar de algo marcado, como um campeonato','evento'],['Ouvir ou ajudar alguém que precisa','apoio']]},
+    {q:'Como você gosta de participar de um grupo?',o:[['Entro, jogo e saio com a galera','jogo'],['Fico horas conversando por voz','voz'],['Planejo e chamo todo mundo','evento'],['Pergunto como as pessoas estão','apoio']]},
+    {q:'O que faz você voltar a um lugar?',o:[['Desafio e partidas boas','jogo'],['Risadas e papo solto','voz'],['Ter algo marcado pra esperar','evento'],['Sentir que as pessoas me conhecem','apoio']]}
+  ];
+  const PROFILES={
+    jogo:{t:'Parceiro de squad',d:'Você curte competir e jogar junto. A comunidade tem gente procurando exatamente isso.',l:['Procure os canais de jogos e squads','Chame alguém pra uma partida rápida','Entre numa sala de voz durante o jogo']},
+    voz:{t:'Alma das calls',d:'Conversar é o seu forte, e as salas de voz da comunidade estão sempre precisando de gente assim.',l:['Entre numa sala de voz aberta','Participe do bate-papo e dos memes','Se apresente na recepção e puxe assunto']},
+    evento:{t:'Organizador nato',d:'Você gosta de ver as coisas acontecerem. Eventos e campeonatos ficam melhores com quem se mexe.',l:['Confira a agenda de eventos','Sugira uma noite temática ou torneio','Ofereça ajuda à staff na organização']},
+    apoio:{t:'Pilar da casa',d:'Você faz os outros se sentirem em casa. Esse é o espírito Kindness em pessoa.',l:['Receba novos membros na recepção','Visite o canal de apoio entre membros','Compartilhe o que você aprendeu pelo caminho']}
+  };
+  const box=document.getElementById('quiz');
+  let step=0,score;
+  function start(){step=0;score={jogo:0,voz:0,evento:0,apoio:0};render(false);}
+  function render(focus){
+    if(step>=QUIZ.length)return result();
+    const q=QUIZ[step];
+    box.innerHTML='<div class="bar"><i style="width:'+(step/QUIZ.length*100)+'%"></i></div>'+
+      '<p class="qn">Pergunta '+(step+1)+' de '+QUIZ.length+'</p><h3 tabindex="-1">'+q.q+'</h3>'+
+      '<div class="opts">'+q.o.map(o=>'<button type="button" class="opt" data-k="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>';
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{score[b.dataset.k]++;step++;render(true);});
+    if(focus)box.querySelector('h3').focus({preventScroll:true});
+  }
+  function result(){
+    const k=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],p=PROFILES[k];
+    box.innerHTML='<div class="bar"><i style="width:100%"></i></div><p class="qn">Seu perfil</p>'+
+      '<h3 tabindex="-1">'+p.t+'</h3><p class="rd">'+p.d+'</p>'+
+      '<ul class="tips">'+p.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+      '<div class="cta-row"><a class="btn btn-primary" href="'+LINK+'" target="_blank" rel="noopener">Entrar no Discord</a>'+
+      '<button type="button" class="btn btn-ghost" id="again">Refazer</button></div>';
+    document.getElementById('again').onclick=start;
+    box.querySelector('h3').focus({preventScroll:true});
+  }
+  start();
 </script>
-
 </body>
 </html>
